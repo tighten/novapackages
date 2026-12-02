@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,12 +12,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Appends('name_with_username')]
+#[RouteKey('github_username')]
 #[Guarded(['id'])]
 class Collaborator extends Model
 {
     use HasFactory;
-
-    protected $appends = ['name_with_username'];
 
     public function allAuthoredPackages(): HasMany
     {
@@ -49,11 +51,6 @@ class Collaborator extends Model
         }
 
         return "{$this->name} ({$this->github_username})";
-    }
-
-    public function getRouteKeyName()
-    {
-        return 'github_username';
     }
 
     protected function casts(): array

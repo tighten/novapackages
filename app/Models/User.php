@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Jobs\UserRatePackage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -11,6 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 
+#[Hidden('password', 'remember_token')]
 #[Fillable(['name', 'email', 'avatar', 'github_username', 'github_user_id'])]
 class User extends Authenticatable implements OAuthenticatable
 {
@@ -23,15 +25,6 @@ class User extends Authenticatable implements OAuthenticatable
     protected $roles = [
         self::USER_ROLE => 'user',
         self::ADMIN_ROLE => 'admin',
-    ];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = [
-        'password', 'remember_token',
     ];
 
     public static function booted()
