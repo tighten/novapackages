@@ -290,11 +290,11 @@
                         <tr>
                             <td class="font-bold py-2">Last updated</td>
                             <td class="py-2">
-                                @if (isset($composerLatest['time']))
+                                @isset($composerLatest['time'])
                                     {{ \Illuminate\Support\Str::title(\Carbon\Carbon::parse($composerLatest['time'])->diffForHumans()) }}
                                 @else
                                     Nothing yet.
-                                @endif
+                                @endisset
                             </td>
                         </tr>
 

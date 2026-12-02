@@ -55,7 +55,7 @@
                     <a href="{{ route('logout') }}" class="no-underline hover:underline text-sm font-bold text-white px-3" onclick="event.preventDefault();
                             document.getElementById('logout-form').submit();">Log out</a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
-                        {{ csrf_field() }}
+                        @csrf
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="no-underline hover:underline text-sm font-bold text-white px-3 flex flex-row items-center">
