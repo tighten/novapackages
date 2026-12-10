@@ -1,30 +1,57 @@
 @php
 $current = 'novapackages';
 
-$colors = [
-    'laravelversions' => 'text-blue-500',
-    'phpreleases' => 'text-teal-500',
-    'novapackages' => 'text-indigo-500',
-    'laraveltricks' => 'text-amber-500',
-    'forgerecipes' => 'text-primary',
+$tools = [
+    'laravelversions' => ['name' => 'Laravel Versions', 'url' => 'https://laravelversions.com', 'color' => '#3b82f6'],
+    'phpreleases' => ['name' => 'PHP Releases', 'url' => 'https://phpreleases.com', 'color' => '#14b8a6'],
+    'novapackages' => ['name' => 'Nova Packages', 'url' => 'https://novapackages.com', 'color' => '#6366f1'],
+    'laraveltricks' => ['name' => 'Laravel Tricks', 'url' => 'https://laravel-tricks.com', 'color' => '#f59e0b'],
+    'forgerecipes' => ['name' => 'Forge Recipes', 'url' => 'https://forgerecipes.com', 'color' => '#df6d20'],
+    'packageport' => ['name' => 'Package Ports', 'url' => 'https://package-port.laravel.cloud', 'color' => '#ef4444'],
 ];
-@endphp
-<div class="w-full bg-black text-white text-sm py-2" id="community-banner">
-    <div class="relative mx-auto max-w-[1440px] px-4 py-2 flex items-center justify-between">
-        <span>Laravel Community Tools by <a href="https://tighten.com" class="hover:underline">Tighten</a></span>
 
-        <button class="sm:hidden border-0 bg-black text-white cursor-pointer p-1 leading-none" aria-label="Toggle navigation" aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+$gradient = 'linear-gradient(90deg, '.implode(', ', array_column($tools, 'color')).')';
+@endphp
+<div class="relative z-50 w-full bg-[#09090b] font-sans text-[13px] leading-none text-[#d4d4d8] antialiased" id="community-banner">
+    <div class="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-4 px-4">
+        <a href="https://tighten.com" class="group flex items-center gap-2.5 whitespace-nowrap">
+            <span class="grid shrink-0 grid-cols-3 gap-0.5" aria-hidden="true">
+                @foreach ($tools as $tool)
+                    <span class="size-1 rounded-full bg-[var(--tool)] opacity-80 transition-opacity group-hover:opacity-100" style="--tool: {{ $tool['color'] }}"></span>
+                @endforeach
+            </span>
+            <span><span class="font-semibold text-white">Laravel Community Tools</span> <span class="text-[#71717a] transition-colors max-[359px]:hidden group-hover:text-[#d4d4d8]">by Tighten</span></span>
+        </a>
+
+        <button type="button" class="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-white ring-1 ring-white/15 ring-inset hover:bg-white/10 lg:hidden" aria-expanded="false" aria-controls="community-banner-tools">
+            Tools
+            <svg class="size-3 transition-transform" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
         </button>
 
-        <nav class="hidden sm:flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 absolute sm:static top-full left-0 right-0 bg-black px-6 sm:px-0 pb-3 sm:pb-0 z-200 sm:z-auto">
-            <a href="https://laravelversions.com" class="{{ $current == 'laravelversions' ? $colors[$current] : '' }} hover:underline">Laravel Versions</a>
-            <a href="https://phpreleases.com" class="{{ $current == 'phpreleases' ? $colors[$current] : '' }} hover:underline">PHP Releases</a>
-            <a href="https://novapackages.com" class="{{ $current == 'novapackages' ? $colors[$current] : '' }} hover:underline">Nova Packages</a>
-            <a href="https://laravel-tricks.com" class="{{ $current == 'laraveltricks' ? $colors[$current] : '' }} hover:underline">Laravel Tricks</a>
-            <a href="https://forgerecipes.com" class="{{ $current == 'forgerecipes' ? $colors[$current] : '' }} hover:underline">Forge Recipes</a>
+        <nav id="community-banner-tools" class="absolute inset-x-0 top-full hidden grid-cols-2 gap-1 bg-[#09090b] px-4 pt-1 pb-4 shadow-2xl sm:grid-cols-3 lg:static lg:flex lg:items-center lg:gap-1 lg:bg-transparent lg:p-0 lg:shadow-none" aria-label="Laravel community tools">
+            @foreach ($tools as $key => $tool)
+                <a
+                    href="{{ $tool['url'] }}"
+                    style="--tool: {{ $tool['color'] }}"
+                    @if ($key === $current) aria-current="page" @endif
+                    @class([
+                        'group flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 transition-colors lg:py-1.5',
+                        'bg-white/10 font-medium text-white' => $key === $current,
+                        'hover:bg-white/5 hover:text-white' => $key !== $current,
+                    ])
+                >
+                    <span @class([
+                        'size-1.5 shrink-0 rounded-full bg-[var(--tool)] transition-shadow',
+                        'shadow-[0_0_8px_1px_var(--tool)]' => $key === $current,
+                        'opacity-70 group-hover:opacity-100 group-hover:shadow-[0_0_8px_1px_var(--tool)]' => $key !== $current,
+                    ])></span>
+                    {{ $tool['name'] }}
+                </a>
+            @endforeach
         </nav>
     </div>
+
+    <div class="h-px" style="background-image: {{ $gradient }}" aria-hidden="true"></div>
 
     <script>
         (function () {
@@ -32,18 +59,26 @@ $colors = [
             var toggle = banner.querySelector('button');
             var nav = banner.querySelector('nav');
 
-            toggle.addEventListener('click', function (e) {
-                e.stopPropagation();
-                nav.classList.toggle('hidden');
-                nav.classList.toggle('flex');
-                toggle.setAttribute('aria-expanded', nav.classList.contains('flex'));
+            function setOpen(open) {
+                nav.classList.toggle('hidden', !open);
+                nav.classList.toggle('grid', open);
+                toggle.setAttribute('aria-expanded', open);
+                toggle.querySelector('svg').classList.toggle('rotate-180', open);
+            }
+
+            toggle.addEventListener('click', function () {
+                setOpen(nav.classList.contains('hidden'));
             });
 
             document.addEventListener('click', function (e) {
                 if (!banner.contains(e.target)) {
-                    nav.classList.add('hidden');
-                    nav.classList.remove('flex');
-                    toggle.setAttribute('aria-expanded', 'false');
+                    setOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    setOpen(false);
                 }
             });
         })();
